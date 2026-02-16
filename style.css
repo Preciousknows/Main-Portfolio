@@ -1,0 +1,204 @@
+/* =========================
+   GENERAL STYLES
+========================= */
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: #0D0D0D;
+    color: #EDEDED;
+    scroll-behavior: smooth;
+}
+
+a { text-decoration: none; color: inherit; }
+
+/* =========================
+   HERO SECTION
+========================= */
+.hero {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 2rem;
+    background: linear-gradient(135deg, #0D0D0D, #111111);
+    overflow: hidden;
+}
+
+.hero-content {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    width: 100%;
+}
+
+.hero-text h1 {
+    font-size: 3rem;
+    color: #C6A75E;
+    margin: 0 0 1rem 0;
+}
+
+.hero-text p.typing {
+    font-size: 1.3rem;
+    color: #fff;
+    margin-bottom: 2rem;
+}
+
+.hero-buttons .btn {
+    padding: 0.8rem 1.5rem;
+    margin-right: 1rem;
+    background: #C6A75E;
+    color: #0D0D0D;
+    border-radius: 50px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.hero-buttons .btn:hover { background: #FFD700; }
+
+.btn-secondary {
+    background: transparent;
+    border: 2px solid #C6A75E;
+    color: #C6A75E;
+}
+
+.btn-secondary:hover { background: #C6A75E; color: #0D0D0D; }
+
+.hero-image img {
+    max-width: 300px;
+    border-radius: 50%;
+    border: 4px solid #C6A75E;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* =========================
+   SECTIONS
+========================= */
+section {
+    padding: 6rem 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+section h2 {
+    color: #C6A75E;
+    font-size: 2rem;
+    margin-bottom: 2rem;
+}
+
+/* =========================
+   SKILLS
+========================= */
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+}
+
+.skill {
+    background: #1A1A1A;
+    padding: 1rem;
+    border-radius: 15px;
+    text-align: center;
+    font-weight: bold;
+}
+.skill-bar {
+  background: #333;
+  border-radius: 10px;
+  height: 15px;
+  overflow: hidden;
+  margin-top: 5px;
+}
+
+.skill-fill {
+  height: 100%;
+  width: 0; /* start at 0 for animation */
+  background: linear-gradient(90deg, #FFD700, #C6A75E);
+  border-radius: 10px;
+  transition: width 1.5s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+
+/* =========================
+   TIMELINE
+========================= */
+.timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.timeline-item h3 { color: #FFD700; }
+.timeline-item span { font-style: italic; font-size: 0.9rem; color: #EDEDED; }
+
+/* =========================
+   PROJECTS
+========================= */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 2rem;
+}
+
+.project-card {
+  background: #1A1A1A;
+  padding: 1.5rem;
+  border-radius: 15px;
+  transform: perspective(1000px);
+  opacity: 0;
+  transition: transform 0.5s ease, box-shadow 0.5s ease, opacity 0.8s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.project-card img {
+  width: 100%;
+  border-radius: 10px;
+  margin-bottom: 1rem;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.project-card h3 a {
+  color: #C6A75E;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.project-card h3 a:hover { color: #FFD700; }
+
+/* =========================
+   CONTACT
+========================= */
+#contact a { color: #C6A75E; font-weight: bold; }
+
+/* =========================
+   ANIMATIONS
+========================= */
+.hidden { opacity: 0; transform: translateY(50px); }
+.visible { opacity: 1; transform: translateY(0); }
+
+@media (max-width: 768px){
+    .hero-content {flex-direction: column; text-align: center;}
+    .hero-buttons .btn {margin-bottom: 1rem;}
+    .hero-image img {max-width: 200px;}
+}
+
+@media (max-width: 768px){
+    .hero-content {flex-direction: column; text-align: center;}
+    .hero-buttons {display: flex; flex-direction: column; gap: 0.5rem;}
+    .hero-buttons .btn {margin: 0;}
+    section {padding: 4rem 1rem;}
+}
+
+@media (max-width: 480px){
+    .hero-text h1 {font-size: 2rem;}
+    .hero-text p.typing {font-size: 1rem;}
+    .skills-grid, .projects-grid {grid-template-columns: 1fr;}
+}
+
+@media (min-width: 1600px){
+    section {max-width: 1400px;}
+    .hero-content {max-width: 1400px;}
+    .projects-grid, .skills-grid {gap: 2rem;}
+}
